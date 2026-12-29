@@ -47,6 +47,15 @@ fn shutdown(reboot: bool) -> anyhow::Result<()> {
     } else {
         "shutdown"
     };
+
+    // The kernel stops the machine at once and nothing unmounts the filesystems, which may still
+    // hold the newest changes in memory for a moment. A failure must not keep the machine running.
+    if let Err(err) = std::fs::File::open("/").and_then(|root| root.sync_all()) {
+        eprintln!("shutdown: failed to sync /: {err}");
+    }
+    // RedoxFS syncs by itself within 200 ms, this covers the other mounted filesystems
+    std::thread::sleep(std::time::Duration::from_millis(300));
+
     std::fs::write("/scheme/sys/kstop", message.as_bytes())?;
     Ok(())
 }
