@@ -1,32 +1,34 @@
-# eos-coreutils
+<p align="center"><img src=".github/readme/banner.svg" alt="eos-coreutils: Basic commands of E-OS" width="100%"></p>
 
-**E-OS fork of [`redox-os/coreutils`](https://gitlab.redox-os.org/redox-os/coreutils).** Part of the [**E-OS**](https://github.com/Gh0s777tt/E-OS) ecosystem — a hardened, Crimson-branded downstream of [Redox OS](https://www.redox-os.org).
+![fork of: redox-os/coreutils](.github/readme/fork.svg) ![license: MIT](.github/readme/license.svg) ![branch: master](.github/readme/branch.svg)
 
-This repository is Redox **coreutils** (`ls`, `cp`, `cat`, …).
+[**E-OS**](https://gitlab.com/E-ForgeDev/e-os) · [**Upstream**](https://gitlab.redox-os.org/redox-os/coreutils) · [**Polski**](README.pl.md)
 
-## E-OS changes vs upstream
+The small commands that are always there: `ls`, `cp`, `cat`, `shutdown` and others.
 
-_None yet_ — pinned to a clean upstream commit. E-OS branding and config for this component are applied via **recipe patches in the [main repo](https://github.com/Gh0s777tt/E-OS)**, not fork commits.
+## Place in the system
 
-## How it's pinned
+```text
+eos-ion → eos-coreutils
+```
 
-The E-OS build pins this fork in [`recipes/core/coreutils/recipe.toml`](https://github.com/Gh0s777tt/E-OS/blob/main/recipes/core/coreutils/recipe.toml):
+## What we changed and why
 
-- branch **`master`** · rev **`575a46d3b624`**
-- up to date with upstream
+| Area | Change | Why |
+|---|---|---|
+| `shutdown` | Writes everything to the disk before the machine stops | The last saved files are not lost |
 
-## Build standalone
+These are the main ones. Everything we added is in the [history of `master`](https://gitlab.com/E-ForgeDev/eos-coreutils/-/commits/master).
 
-This fork is normally built by the E-OS cookbook (`make CI=1 …` in the [main repo](https://github.com/Gh0s777tt/E-OS)). To build it on its own you need the Redox toolchain; see the main repo's [build guide](https://github.com/Gh0s777tt/E-OS/blob/main/docs/building.md).
+## Build
 
-## Hosting
+The main repository builds it as part of the system, from [`recipes/core/coreutils/recipe.toml`](https://gitlab.com/E-ForgeDev/e-os/-/blob/main/recipes/core/coreutils/recipe.toml):
 
-**GitLab (source of truth):** https://gitlab.com/e-os/eos-coreutils  
-**GitHub (read-only mirror):** https://github.com/Gh0s777tt/eos-coreutils
-
-## License
-
-MIT (inherited from upstream Redox). The E-OS project as a whole is AGPL-3.0; see the [main repo](https://github.com/Gh0s777tt/E-OS/blob/main/LICENSE).
+```sh
+git clone https://gitlab.com/E-ForgeDev/e-os.git && cd e-os
+bash scripts/eos-build.sh x86_64
+```
 
 ---
-[E-OS main repo](https://github.com/Gh0s777tt/E-OS) · [Docs](https://github.com/Gh0s777tt/E-OS/tree/main/docs) · [Upstream](https://gitlab.redox-os.org/redox-os/coreutils)
+
+[Report a vulnerability](https://gitlab.com/E-ForgeDev/e-os/-/blob/main/SECURITY.md) · MIT, as upstream · Developed on GitLab, copied to GitHub
